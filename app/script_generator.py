@@ -53,7 +53,7 @@ IMAGE_STYLE_PROMPTS = {
 class ScriptGenerator:
     def __init__(self):
         genai.configure(api_key=os.environ["GEMINI_API_KEY"])
-        self.model = genai.GenerativeModel("gemini-1.5-flash")
+        self.model = genai.GenerativeModel("gemini-2.0-flash")
 
     def generate(self, forced_topic: str = None) -> dict:
         cfg = load_config()
