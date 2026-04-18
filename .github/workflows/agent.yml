@@ -1,0 +1,111 @@
+name: 🤖 AITube — Auto Video Pipeline
+
+on:
+  schedule:
+    # Runs every 5 hours 50 min — safely under GitHub's 6hr limit
+    - cron: '0 */6 * * *'
+
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Run mode'
+        required: false
+        default: 'continuous'
+        type: choice
+        options:
+          - continuous   # Keep making videos until 6hr limit
+          - once         # Make exactly one video then stop
+      custom_topic:
+        description: 'Force a specific topic (optional)'
+        required: false
+        default: ''
+
+jobs:
+  run-agent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350     # 5h 50m — just under GitHub's 6hr hard limit
+
+    steps:
+
+      # ── Repo ─────────────────────────────────────────────────────
+      - name: 📥 Checkout repository
+        uses: actions/checkout@v4
+
+      # ── Python ───────────────────────────────────────────────────
+      - name: 🐍 Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      # ── System deps ───────────────────────────────────────────────
+      - name: 🔧 Install system dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends \
+            ffmpeg \
+            fonts-liberation \
+            fonts-dejavu-core \
+            fonts-freefont-ttf \
+            libsndfile1
+
+      # ── Python deps ───────────────────────────────────────────────
+      - name: 📦 Install Python dependencies
+        run: |
+          pip install --upgrade pip --quiet
+          pip install -r requirements.txt --quiet
+
+      # ── Directories ───────────────────────────────────────────────
+      - name: 📁 Create working directories
+        run: |
+          mkdir -p logs data config assets/music \
+                   temp/images temp/audio temp/video temp/clips
+
+      # ── Restore topics.json from cache ────────────────────────────
+      # This persists used_topics across workflow runs so no repeats!
+      - name: 💾 Restore topics cache
+        uses: actions/cache@v4
+        with:
+          path: data/topics.json
+          key: topics-${{ github.repository }}-v1
+          restore-keys: |
+            topics-${{ github.repository }}-
+
+      # ── Run agent ─────────────────────────────────────────────────
+      - name: 🚀 Run AITube Agent
+        env:
+          GEMINI_API_KEY:        ${{ secrets.GEMINI_API_KEY }}
+          PEXELS_API_KEY:        ${{ secrets.PEXELS_API_KEY }}
+          YOUTUBE_CLIENT_ID:     ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          AGENT_MODE:            ${{ github.event.inputs.mode || 'continuous' }}
+          CUSTOM_STORY:          ${{ github.event.inputs.custom_topic || '' }}
+          PYTHONUNBUFFERED:      "1"
+        run: python main.py
+
+      # ── Save updated topics.json back to cache ────────────────────
+      - name: 💾 Save topics cache
+        if: always()
+        uses: actions/cache@v4
+        with:
+          path: data/topics.json
+          key: topics-${{ github.repository }}-v1
+
+      # ── Upload logs as artifact ────────────────────────────────────
+      - name: 📋 Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: logs-run-${{ github.run_number }}
+          path: logs/agent.log
+          retention-days: 14
+
+      # ── Upload topics.json as artifact ────────────────────────────
+      - name: 📊 Upload topics tracker
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: topics-run-${{ github.run_number }}
+          path: data/topics.json
+          retention-days: 30

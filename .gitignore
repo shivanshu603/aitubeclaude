@@ -1,0 +1,10 @@
+.env
+config/_tmp_client.json
+temp/
+logs/
+__pycache__/
+*.pyc
+.DS_Store
+*.mp4
+*.mp3
+*.wav

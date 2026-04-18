@@ -1,0 +1,27 @@
+# AI / Script
+google-generativeai==0.7.2
+
+# Voice — deep natural male TTS, completely free
+edge-tts==6.1.12
+
+# Audio processing
+pydub==0.25.1
+
+# Image download & processing
+requests==2.32.3
+Pillow==10.4.0
+
+# Video assembly
+moviepy==1.0.3
+imageio==2.34.2
+imageio-ffmpeg==0.5.1
+numpy==1.26.4
+
+# YouTube upload
+google-api-python-client==2.140.0
+google-auth==2.32.0
+google-auth-oauthlib==1.2.1
+google-auth-httplib2==0.2.0
+
+# Utils
+python-dotenv==1.0.1

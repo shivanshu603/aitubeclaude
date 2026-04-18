@@ -1,0 +1,57 @@
+{
+  "_comment": "=== AITube Agent Config === Change these to use for different channels/genres",
+
+  "channel": {
+    "name": "Facts Universe",
+    "niche": "mind-blowing facts and knowledge",
+    "youtube_privacy": "public",
+    "upload_enabled": true
+  },
+
+  "content": {
+    "genre": "facts",
+    "language": "en",
+    "video_duration_seconds": 55,
+    "scenes_per_video": 7,
+
+    "_genre_options": "facts | health | mythology | horror | space | history | motivation | finance | nature | spiritual",
+
+    "custom_system_prompt": "",
+    "_custom_system_prompt_hint": "Optional: extra instruction to Gemini e.g. 'always end with a shocking reveal' or 'focus on Indian history'",
+
+    "blacklisted_topics": [],
+    "_blacklisted_topics_hint": "Topics to never generate even if not in topics.json"
+  },
+
+  "voice": {
+    "model": "en-US-GuyNeural",
+    "rate": "-5%",
+    "pitch": "-8Hz",
+    "_voice_options": "en-US-GuyNeural | en-US-DavisNeural | en-US-TonyNeural | en-GB-RyanNeural | hi-IN-MadhurNeural",
+    "_note": "GuyNeural=confident, DavisNeural=dramatic deep, TonyNeural=strong, RyanNeural=British deep"
+  },
+
+  "visuals": {
+    "image_style": "pixar_3d",
+    "image_width": 608,
+    "image_height": 1080,
+    "use_pexels_clips": true,
+    "pexels_clip_ratio": 0.5,
+    "_image_style_options": "pixar_3d | cinematic | anime | realistic | watercolor | comic",
+    "_pexels_clip_ratio": "0.0=all images, 1.0=all pexels clips, 0.5=mix of both"
+  },
+
+  "audio": {
+    "music_volume": 0.10,
+    "voice_volume": 1.0,
+    "music_fade_in_sec": 2,
+    "music_fade_out_sec": 3
+  },
+
+  "automation": {
+    "wait_between_videos_minutes": 10,
+    "max_videos_per_run": 30,
+    "retry_failed_images": 3,
+    "retry_delay_seconds": 5
+  }
+}

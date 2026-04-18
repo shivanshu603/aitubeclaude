@@ -1,0 +1,19 @@
+{
+  "_comment": "Auto-managed by agent. Tracks used topics to prevent repeats. Do NOT manually edit used_topics.",
+  "_tip": "Add topics to 'forced_queue' and they will be processed first before auto-generation.",
+
+  "forced_queue": [
+    "_example: remove this line and add your own topics below",
+    "_example: 'The mysterious disappearance of the Library of Alexandria'",
+    "_example: 'Why do we dream? The science behind sleep'"
+  ],
+
+  "used_topics": [],
+
+  "used_titles": [],
+
+  "stats": {
+    "total_generated": 0,
+    "last_generated_at": null
+  }
+}
